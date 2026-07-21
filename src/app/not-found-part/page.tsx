@@ -1,0 +1,1 @@
+export default function Page(){return <main className="mx-auto max-w-2xl p-10"><h1 className="text-3xl font-bold">Не нашли запчасть?</h1><p className="mt-3">Скоро здесь появится форма запроса на поиск детали.</p></main>}

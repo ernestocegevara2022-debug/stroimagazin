@@ -1,0 +1,23 @@
+services:
+  db:
+    image: postgres:16-alpine
+    environment:
+      POSTGRES_USER: razbor
+      POSTGRES_PASSWORD: razbor
+      POSTGRES_DB: razbor_market
+    volumes: [postgres_data:/var/lib/postgresql/data]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -U razbor -d razbor_market"]
+      interval: 5s
+      timeout: 5s
+      retries: 10
+  web:
+    build: .
+    environment:
+      DATABASE_URL: postgresql://razbor:razbor@db:5432/razbor_market?schema=public
+      AUTH_SECRET: development-only-change-me-1234567890
+      AUTH_TRUST_HOST: "true"
+    ports: ["3000:3000"]
+    depends_on:
+      db: { condition: service_healthy }
+volumes: { postgres_data: {} }
