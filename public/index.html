@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Мониторинг золота и валют</title>
+  <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+  <main class="shell">
+    <section class="hero">
+      <div>
+        <p class="eyebrow">Онлайн мониторинг</p>
+        <h1>Цена 1 грамма золота и курсы валют</h1>
+        <p>Россия, Таиланд, Дубай — расчет от биржевого XAU/USD с локальной валютой и рыночной наценкой.</p>
+      </div>
+      <button id="refresh">Обновить</button>
+    </section>
+
+    <section class="status" id="status">Загрузка данных…</section>
+
+    <section>
+      <h2>1 грамм золота</h2>
+      <div class="grid" id="goldCards"></div>
+    </section>
+
+    <section class="tables">
+      <article>
+        <h2>CBR.ru: USD, EUR, CNY</h2>
+        <table>
+          <thead><tr><th>Валюта</th><th>Курс</th><th>Изменение</th></tr></thead>
+          <tbody id="cbrRates"></tbody>
+        </table>
+      </article>
+      <article>
+        <h2>Фунт стерлинг на MOEX</h2>
+        <div class="big-rate" id="gbpRate">—</div>
+        <p id="gbpMeta"></p>
+      </article>
+    </section>
+  </main>
+  <script src="/app.js"></script>
+</body>
+</html>
