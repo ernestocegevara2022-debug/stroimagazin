@@ -1,0 +1,14 @@
+{
+  "name": "gold-fx-monitor",
+  "version": "1.0.0",
+  "description": "Онлайн-мониторинг цены 1 грамма золота и валют для России, Таиланда и Дубая.",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "test": "node --test"
+  },
+  "keywords": ["gold", "currency", "monitoring", "cbr", "moex"],
+  "author": "",
+  "license": "MIT",
+  "engines": { "node": ">=18" }
+}
